@@ -263,6 +263,23 @@ class TelemetryCollector:
                 disk_io[dev] = (0.0, 0.0)
         self._prev_disk_io = new_io
 
+        # Map mounted partitions (/dev/nvmeXnYpZ -> mountpoints) from /proc/mounts without subprocesses
+        mounts_by_nvme: dict[str, list[tuple[str, str]]] = {}
+        seen_part_devs: set[str] = set()
+        for line in _read_text("/proc/mounts").splitlines():
+            parts = line.split()
+            if len(parts) < 2:
+                continue
+            src, mnt = parts[0], parts[1].replace("\\040", " ")
+            if not src.startswith("/dev/nvme"):
+                continue
+            part_name = os.path.basename(src)
+            if part_name in seen_part_devs:
+                continue
+            seen_part_devs.add(part_name)
+            base_dev = part_name.split("p", 1)[0] if "p" in part_name else part_name
+            mounts_by_nvme.setdefault(base_dev, []).append((part_name, mnt))
+
         nvmes: list[dict[str, Any]] = []
         for dev in sorted(os.listdir("/sys/block")):
             if not dev.startswith("nvme"):
@@ -286,6 +303,26 @@ class TelemetryCollector:
                 if temp_c is not None:
                     break
 
+            used_bytes = 0
+            total_bytes = 0
+            mountpoints: list[str] = []
+            for _part_name, mnt in mounts_by_nvme.get(dev, []):
+                try:
+                    vst = os.statvfs(mnt)
+                    t_b = vst.f_blocks * vst.f_frsize
+                    u_b = max(0, t_b - vst.f_bavail * vst.f_frsize)
+                    if t_b > 0:
+                        total_bytes += t_b
+                        used_bytes += u_b
+                        mountpoints.append(mnt)
+                except OSError:
+                    continue
+
+            mounted = total_bytes > 0
+            used_gb = round(used_bytes / (1024**3), 1) if mounted else 0.0
+            mounted_total_gb = round(total_bytes / (1024**3), 1) if mounted else 0.0
+            used_pct = round(used_bytes / total_bytes * 100.0, 1) if mounted else None
+
             r_mbs, w_mbs = disk_io.get(dev, (0.0, 0.0))
             nvmes.append(
                 {
@@ -295,6 +332,11 @@ class TelemetryCollector:
                     "temp_c": temp_c if temp_c is not None else 0.0,
                     "read_mbs": r_mbs,
                     "write_mbs": w_mbs,
+                    "mounted": mounted,
+                    "used_gb": used_gb,
+                    "mounted_total_gb": mounted_total_gb,
+                    "used_pct": used_pct,
+                    "mountpoints": mountpoints,
                 }
             )
 

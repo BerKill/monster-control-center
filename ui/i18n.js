@@ -54,6 +54,8 @@ window.MCC_I18N = (() => {
       nvme_cap: "Kapasite",
       nvme_read: "Okuma",
       nvme_write: "Yazma",
+      nvme_usage: "Doluluk",
+      nvme_unmounted: "Bağlı Değil",
 
       kicker_perf: "GÜÇ & SOĞUTMA PROFİLLERİ",
       title_perf: "Monster Performans Modları (Fiziksel Mod Tuşu ile Senkron)",
@@ -171,6 +173,8 @@ window.MCC_I18N = (() => {
       nvme_cap: "Capacity",
       nvme_read: "Read",
       nvme_write: "Write",
+      nvme_usage: "Usage",
+      nvme_unmounted: "Not Mounted",
 
       kicker_perf: "POWER & COOLING PROFILES",
       title_perf: "Performance Modes (Synced with Physical Mode Key)",
@@ -288,6 +292,8 @@ window.MCC_I18N = (() => {
       nvme_cap: "Kapazität",
       nvme_read: "Lesen",
       nvme_write: "Schreiben",
+      nvme_usage: "Belegung",
+      nvme_unmounted: "Nicht eingehängt",
 
       kicker_perf: "LEISTUNGS- & KÜHLPROFILE",
       title_perf: "Leistungsmodi (Mit physischer Modus-Taste synchron)",
@@ -405,6 +411,8 @@ window.MCC_I18N = (() => {
       nvme_cap: "Capacité",
       nvme_read: "Lecture",
       nvme_write: "Écriture",
+      nvme_usage: "Utilisation",
+      nvme_unmounted: "Non monté",
 
       kicker_perf: "PROFILS D'ALIMENTATION",
       title_perf: "Modes de Performance (Synchro Touche Mode)",
@@ -522,6 +530,8 @@ window.MCC_I18N = (() => {
       nvme_cap: "Capacidad",
       nvme_read: "Lectura",
       nvme_write: "Escritura",
+      nvme_usage: "Uso",
+      nvme_unmounted: "No montado",
 
       kicker_perf: "PERFILES DE ENERGÍA",
       title_perf: "Modos de Rendimiento (Sincronizado con Tecla Modo)",
@@ -639,6 +649,8 @@ window.MCC_I18N = (() => {
       nvme_cap: "容量",
       nvme_read: "读取",
       nvme_write: "写入",
+      nvme_usage: "已用空间",
+      nvme_unmounted: "未挂载",
 
       kicker_perf: "电源与散热方案",
       title_perf: "性能模式 (与实体模式键同步)",

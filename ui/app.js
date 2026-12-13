@@ -160,10 +160,16 @@ function renderNvmes(storage) {
           <div class="stat-box"><span>${t("nvme_read")}</span><strong id="nvme-r-${d.device}">${d.read_mbs} MB/s</strong></div>
           <div class="stat-box"><span>${t("nvme_write")}</span><strong id="nvme-w-${d.device}">${d.write_mbs} MB/s</strong></div>
         </div>
+        <div class="nvme-usage-wrap">
+          <div class="nvme-usage-head">
+            <span>${t("nvme_usage")}</span>
+            <strong id="nvme-u-text-${d.device}">--</strong>
+          </div>
+          <div class="nvme-usage-bar"><span id="nvme-u-bar-${d.device}"></span></div>
+        </div>
       </article>`
       )
       .join("");
-    return;
   }
   nvmes.forEach((d) => {
     setTempChip(`nvme-temp-${d.device}`, d.temp_c);
@@ -171,6 +177,22 @@ function renderNvmes(storage) {
     const wEl = document.getElementById(`nvme-w-${d.device}`);
     if (rEl) rEl.textContent = `${d.read_mbs} MB/s`;
     if (wEl) wEl.textContent = `${d.write_mbs} MB/s`;
+
+    const uText = document.getElementById(`nvme-u-text-${d.device}`);
+    const uBar = document.getElementById(`nvme-u-bar-${d.device}`);
+    if (uText && uBar) {
+      if (d.mounted && d.used_pct !== null && d.used_pct !== undefined) {
+        const pct = Math.max(0, Math.min(100, d.used_pct));
+        uText.textContent = `${Math.round(pct)}% (${d.used_gb} / ${d.mounted_total_gb} GB)`;
+        uBar.style.width = `${pct}%`;
+        uBar.classList.toggle("warn", pct >= 80 && pct < 92);
+        uBar.classList.toggle("hot", pct >= 92);
+      } else {
+        uText.textContent = t("nvme_unmounted");
+        uBar.style.width = "0%";
+        uBar.classList.remove("warn", "hot");
+      }
+    }
   });
 }
 

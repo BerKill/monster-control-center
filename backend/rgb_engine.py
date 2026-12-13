@@ -123,7 +123,7 @@ BUILTIN_PRESETS: list[dict[str, Any]] = [
         "builtin": True,
         "effect": "raindrops",
         "brightness": 80,
-        "speed": 45,
+        "speed": 15,
         "kb_enabled": True,
         "bar_enabled": True,
         "kb_zones": ["#0024ff", "#0024ff", "#0024ff", "#0024ff"],

@@ -8,7 +8,7 @@ from typing import Any
 DBUS_SERVICE = "com.tuxedocomputers.tccd"
 DBUS_PATH = "/com/tuxedocomputers/tccd"
 DBUS_IFACE = "com.tuxedocomputers.tccd"
-LED_HELPER = "/usr/local/bin/monster-mode-led"
+LED_HELPER = "/usr/bin/monster-mode-led" if os.path.isfile("/usr/bin/monster-mode-led") else "/usr/local/bin/monster-mode-led"
 
 PROFILE_LED_MAP = {
     "custom_silent_profile": 1,

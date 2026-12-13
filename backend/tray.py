@@ -1,6 +1,7 @@
 """Native GNOME StatusNotifierItem + D-Bus menu tray icon for Monster Control Center."""
 
 import os
+import shutil
 import subprocess
 import threading
 from typing import Any, Callable
@@ -110,13 +111,21 @@ DBUSMENU_XML = """
 </node>
 """
 
-ICON_THEME_DIR = os.path.expanduser("~/.local/share/icons/hicolor")
+_USER_ICON_DIR = os.path.expanduser("~/.local/share/icons/hicolor")
+ICON_THEME_DIR = (
+    _USER_ICON_DIR
+    if os.path.isfile(os.path.join(_USER_ICON_DIR, "48x48", "apps", "com.monster.ControlCenter.png"))
+    else "/usr/share/icons/hicolor"
+)
 ICON_PNG_PATH = os.path.join(
     os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
     "assets",
     "icon-48.png",
 )
-LAUNCHER_BIN = os.path.expanduser("~/.local/bin/monster-control-center")
+LAUNCHER_BIN = (
+    shutil.which("monster-control-center")
+    or ("/usr/bin/monster-control-center" if os.path.isfile("/usr/bin/monster-control-center") else os.path.expanduser("~/.local/bin/monster-control-center"))
+)
 
 
 def _load_sni_pixmaps() -> list[tuple[int, int, bytes]]:

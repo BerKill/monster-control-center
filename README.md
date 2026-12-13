@@ -50,9 +50,18 @@ Live 4-zone keyboard and 22-LED front lightbar preview, independent keyboard & l
 
 ---
 
-## Quick Install (One Command)
+## Quick Install
 
-Everything (GUI app, background daemon, icons, Wayland `.desktop` entry, Mode button shortcut, 3-level Mode LED helper, Touchpad LED service, and non-root RGB `udev` rules) is installed automatically:
+### Option 1: One-Click `.deb` Package (Ubuntu / Debian / Pop!\_OS / Mint — Recommended)
+
+Download the latest `.deb` from **[GitHub Releases](https://github.com/BerKill/monster-control-center/releases/latest)** and install with `apt` (automatically installs GTK4/WebKit6 dependencies, `udev` RGB permissions, Mode LED helper, `systemd` services, GNOME `<Super><Alt>F6` shortcut, and app icons):
+
+```bash
+wget https://github.com/BerKill/monster-control-center/releases/latest/download/monster-control-center_1.0.0_all.deb
+sudo apt install ./monster-control-center_1.0.0_all.deb
+```
+
+### Option 2: Install from Source
 
 ```bash
 git clone https://github.com/BerKill/monster-control-center.git
@@ -61,11 +70,13 @@ chmod +x install.sh uninstall.sh
 ./install.sh --install-deps
 ```
 
-### Installer Flags
+### Installer Flags (Source Install)
 - `./install.sh --install-deps` — Installs required Debian/Ubuntu GTK4, Libadwaita, WebKit 6.0, Cairo, and Rsvg packages via `apt` before installing.
 - `./install.sh` — Runs the full user + hardware installation (assumes system packages are already installed).
 - `./install.sh --user-only` — Updates only user-space files, icons, and user systemd services (no `sudo` required).
 - `./install.sh --skip-keybinding` — Skips registering the GNOME `<Super><Alt>F6` Mode button shortcut.
+
+> **Building the `.deb` yourself:** Run `./packaging/build-deb.sh 1.0.0` to generate `dist/monster-control-center_1.0.0_all.deb`.
 
 > **Prerequisite:** For performance profiles, Mode LED, and Touchpad LED support, install `tuxedo-drivers`, `tuxedo-control-center`, and `tuxedo-touchpad-switch` from the [official TUXEDO APT repository](https://www.tuxedocomputers.com/en/Add-TUXEDO-Computers-software-package-sources.tuxedo). The installer hides the duplicate TUXEDO tray icon automatically while keeping `tccd` active in the background.
 

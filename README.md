@@ -4,54 +4,54 @@
 
 # Monster Control Center — Linux Edition
 
-**Monster Notebook (TongFang / Uniwill kasa & ITE 8291 RGB) laptoplar için açık kaynaklı, tek kurulumda çalışan performans, donanım tuş/LED, sistem monitörü ve RGB kontrol merkezi.**
+**An open-source, all-in-one Linux control center for Monster Notebook & TongFang / Uniwill laptops (ITE 8291 RGB keyboard + front lightbar, hardware Mode button, 3-level Mode LED, Touchpad corner LED, live system monitor, and PipeWire audio visualizer).**
 
 [![Platform](https://img.shields.io/badge/Linux-Ubuntu%20%7C%20GNOME%20Wayland-00e676?style=for-the-badge&logo=linux&logoColor=white)](https://github.com/BerKill/monster-control-center)
 [![Stack](https://img.shields.io/badge/GTK4%20%2B%20Libadwaita-WebKit%206.0-2962ff?style=for-the-badge&logo=gnome&logoColor=white)](https://github.com/BerKill/monster-control-center)
-[![Hardware](https://img.shields.io/badge/ITE%208291-USB%20HID%20Direct-ff1744?style=for-the-badge)](https://github.com/BerKill/monster-control-center)
+[![Hardware](https://img.shields.io/badge/ITE%208291-Direct%20USB%20HID-ff1744?style=for-the-badge)](https://github.com/BerKill/monster-control-center)
 
-*Windows'taki Monster Control Center deneyimini Linux'a taşır — üstelik fiziksel Mod tuşu, 3 kademeli Mod LED'i, Touchpad köşe LED'i, ön ışık şeridi ve PipeWire müzik senkronu dahil tek komutla kurulur.*
+*Brings the full Windows Control Center experience to Linux in a single one-command installer — built for Monster, XMG, Eluktronics, PCSpecialist Ionico, and other TongFang / Uniwill chassis running `tuxedo-drivers`.*
 
 </div>
 
 ---
 
-## Ekran Görüntüleri
+## Screenshots
 
-### Sistem Monitörü (Canlı Telemetri)
-CPU, NVIDIA GPU, RAM, çift NVMe SSD sıcaklık/okuma-yazma hızları, 60 saniyelik canlı grafik ve çekirdek bazlı yük dağılımı:
+### System Monitor (Live Telemetry)
+Real-time CPU, NVIDIA GPU, RAM, dual NVMe SSD temperatures & I/O speeds, a 60-second live chart, and per-thread CPU utilization:
 
-![Sistem Monitörü](docs/screenshots/dashboard.png)
+![System Monitor](docs/screenshots/dashboard.png)
 
-### Performans & Donanım Kontrolü
-TUXEDO (`tccd`) profilleri (Silent / Cool / Freezy), pil şarj koruma profilleri, Touchpad köşe LED'i, Fn-Lock ve fiziksel Mod tuşu ↔ RGB otomatik eşleştirme:
+### Performance & Hardware Controls
+TUXEDO (`tccd`) performance profiles (Silent / Cool / Freezy), battery charging limits, Touchpad & corner LED toggle, Fn-Lock, and automatic physical Mode Button ↔ RGB profile sync:
 
-![Performans ve Donanım](docs/screenshots/performance.png)
+![Performance and Hardware](docs/screenshots/performance.png)
 
-### RGB & Ön Işık Şeridi Stüdyosu
-4 bölgeli klavye ve 22 LED'li ön ışık şeridi canlı önizlemesi, bağımsız klavye / ön şerit parlaklığı, efektler, özel profiller ve PipeWire FFT müzik senkronu:
+### RGB & Front Lightbar Studio
+Live 4-zone keyboard and 22-LED front lightbar preview, independent keyboard & lightbar brightness sliders, hardware/software effects, custom presets, and PipeWire FFT music reactivity:
 
-![RGB Stüdyosu](docs/screenshots/rgb-studio.png)
+![RGB Studio](docs/screenshots/rgb-studio.png)
 
 ---
 
-## Öne Çıkan Özellikler
+## Key Features
 
-| Kategori | Özellik |
+| Category | Capabilities |
 | :--- | :--- |
-| **Performans Profilleri** | `tccd` D-Bus üzerinden **Silent**, **Cool** ve **Freezy** mod geçişi + pil şarj limitleri (`%80` / `%90` / `%100`) |
-| **Fiziksel Mod Tuşu** | Klavye üstündeki mod tuşunu (`<Super><Alt>F6`) tek tıkla Silent → Cool → Freezy döngüsüne bağlar, anlık OSD bildirimi gösterir |
-| **3 Kademeli Mod LED'i** | Uniwill EC (`0x0751` / `/dev/tuxedo_io`) üzerinden mod tuşu yanındaki donanım LED'ini 3 seviyede yakar |
-| **Touchpad Köşe LED'i** | GNOME Wayland üzerinde touchpad aktif/pasif köşe LED'ini çalıştıran `tuxedo-touchpad-switch.service` sarmalayıcısı |
-| **RGB Stüdyosu (OpenRGB Gerekmez)** | ITE 8291 klavye (`048d:ce00`) ve ön ışık şeridi (`048d:6005`) için doğrudan `hidraw` kontrolü, bağımsız parlaklık & hız ayarları |
-| **Müzik Senkronu (PipeWire FFT)** | Harici kütüphane olmadan yerleşik Radix-2 FFT ile simetrik **Müzik Ekolayzır** ve **Müzik Bass** animasyonları |
-| **Arka Plan Servisi & Sistem Tepsisi** | Pencere kapatılsa bile `monster-control-daemon.service` ile RGB, mod senkronu ve GNOME sistem tepsisi ikonu çalışmaya devam eder |
+| **Performance Profiles** | Instant **Silent**, **Cool**, and **Freezy** profile switching via `tccd` D-Bus + battery charge limits (`80%` / `90%` / `100%`) |
+| **Physical Mode Button** | Maps the hardware Mode key (`<Super><Alt>F6`) to cycle Silent → Cool → Freezy with instant OSD notifications and RGB sync |
+| **3-Level Hardware Mode LED** | Drives the physical 3-step Mode LED via Uniwill EC register `0x0751` (`/dev/tuxedo_io`) using a minimal scoped `sudoers` helper |
+| **Touchpad Corner LED** | Includes a GNOME Wayland user systemd wrapper (`tuxedo-touchpad-switch.service`) so the touchpad disable-indicator LED works reliably |
+| **Direct RGB Studio (No OpenRGB Needed)** | Native `/dev/hidraw` driver for ITE 8291 4-zone keyboards (`048d:ce00`) and front lightbars (`048d:6005`) with independent brightness & speed |
+| **Music Visualizer (PipeWire FFT)** | Zero-dependency Radix-2 FFT with pink-noise compensation for symmetric **Audio Equalizer** and **Audio Bass** animations |
+| **Persistent Daemon & System Tray** | Closing the window keeps `monster-control-daemon.service` running in the background with a native GNOME StatusNotifier tray icon (and hides the duplicate TUXEDO tray icon while keeping `tccd` active) |
 
 ---
 
-## Hızlı Kurulum (Tek Komut)
+## Quick Install (One Command)
 
-Format sonrası tüm özellikleri (uygulama, arka plan servisi, simgeler, Mod tuşu kısayolu, 3 kademeli Mod LED'i, Touchpad LED'i ve RGB `udev` izinleri) tek seferde kurmak için:
+Everything (GUI app, background daemon, icons, Wayland `.desktop` entry, Mode button shortcut, 3-level Mode LED helper, Touchpad LED service, and non-root RGB `udev` rules) is installed automatically:
 
 ```bash
 git clone https://github.com/BerKill/monster-control-center.git
@@ -60,52 +60,53 @@ chmod +x install.sh uninstall.sh
 ./install.sh --install-deps
 ```
 
-### Kurulum Seçenekleri
-- `./install.sh --install-deps` — Gerekli Ubuntu/Debian GTK4, Libadwaita, WebKit6 ve Rsvg paketlerini `apt` ile otomatik kurar.
-- `./install.sh` — Bağımlılıklar zaten kuruluysa doğrudan tüm kullanıcı + donanım bileşenlerini kurar.
-- `./install.sh --user-only` — Yalnızca kullanıcı dosyalarını, servisi ve simgeleri günceller (`sudo` istemez).
-- `./install.sh --skip-keybinding` — GNOME `<Super><Alt>F6` kısayol kaydını atlar.
+### Installer Flags
+- `./install.sh --install-deps` — Installs required Debian/Ubuntu GTK4, Libadwaita, WebKit 6.0, Cairo, and Rsvg packages via `apt` before installing.
+- `./install.sh` — Runs the full user + hardware installation (assumes system packages are already installed).
+- `./install.sh --user-only` — Updates only user-space files, icons, and user systemd services (no `sudo` required).
+- `./install.sh --skip-keybinding` — Skips registering the GNOME `<Super><Alt>F6` Mode button shortcut.
 
-> **Ön Koşul:** Performans profilleri, Mod LED'i ve Touchpad LED'i için [TUXEDO APT deposundan](https://www.tuxedocomputers.com/en/Add-TUXEDO-Computers-software-package-sources.tuxedo) `tuxedo-drivers`, `tuxedo-control-center` ve `tuxedo-touchpad-switch` paketlerinin kurulu olması gerekir. Kurulum sonrası çift tepsi ikonu oluşmaması için TUXEDO'nun tepsi ikonu otomatik olarak gizlenir (`tccd` arka planda çalışmaya devam eder).
-
----
-
-## Diğer Monster / TongFang Modelleri İçin Uyarlama
-
-Bu proje referans olarak bir **Monster Tulpar (TongFang / Uniwill)** kasa üzerinde geliştirilip doğrulanmıştır; ancak tüm Monster / TongFang / Clevo-türevi Linux kullanıcıları kendi cihazlarına kolayca uyarlayabilir:
-
-1. **RGB USB VID:PID Kontrolü:** Terminalde `lsusb | grep -i 048d` komutunu çalıştırın. Klavye (`048d:ce00`) veya ön şerit (`048d:6005`) PID değerleriniz farklıysa [backend/rgb_hid.py](backend/rgb_hid.py) ve [system/udev/99-monster-ite-rgb.rules](system/udev/99-monster-ite-rgb.rules) içindeki ID'leri güncelleyin.
-2. **Mod Tuşu Kısayolu:** Farklı modellerde fiziksel mod tuşu farklı bir kısayol üretebilir; `install.sh` içindeki `<Super><Alt>F6` değerini kendi tuş kodunuzla değiştirip kurulumu yenileyebilirsiniz.
-3. **Ön Şerit Protokolü:** Varsayılan olarak `static_0x01` (9 slot) kullanılır; cihazınız `direct_0x33` veya `row_0x16` destekliyorsa [probe_lightbar.py](probe_lightbar.py) ile test edip yapılandırmadan değiştirebilirsiniz.
+> **Prerequisite:** For performance profiles, Mode LED, and Touchpad LED support, install `tuxedo-drivers`, `tuxedo-control-center`, and `tuxedo-touchpad-switch` from the [official TUXEDO APT repository](https://www.tuxedocomputers.com/en/Add-TUXEDO-Computers-software-package-sources.tuxedo). The installer hides the duplicate TUXEDO tray icon automatically while keeping `tccd` active in the background.
 
 ---
 
-## Proje Yapısı
+## Adapting to Other Monster / TongFang / Uniwill Models
+
+This project is designed to be easy to adapt to any TongFang / Uniwill / ITE 8291 laptop (Monster Tulpar/Abra, XMG, Eluktronics, PCSpecialist Ionico, MEDION Erazer, etc.):
+
+1. **Check Your USB RGB VID:PID:** Run `lsusb | grep -i 048d`. If your keyboard (`048d:ce00`) or lightbar (`048d:6005`) uses different Product IDs, update [backend/rgb_hid.py](backend/rgb_hid.py) and [system/udev/99-monster-ite-rgb.rules](system/udev/99-monster-ite-rgb.rules).
+2. **Customize the Mode Button Shortcut:** Some chassis send a different key combo than `<Super><Alt>F6`. Update the binding in [install.sh](install.sh) and re-run `./install.sh --user-only`.
+3. **Front Lightbar Protocol:** Defaults to `static_0x01` (9-slot hardware static/software stream) + native hardware effects (`0x02` Breathing, `0x20` Wave, `0x0A` Raindrops). If your lightbar firmware supports direct `0x33` or planar `0x16` frames, you can test with [probe_lightbar.py](probe_lightbar.py).
+
+---
+
+## Project Structure
 
 ```text
 monster-control-center/
-├── app.py                              # GTK4 + Libadwaita + WebKit 6.0 ince istemci pencere
-├── daemon.py                           # Kalıcı arka plan servisi (127.0.0.1:18472 + Tray + Mod senkronu)
-├── install.sh / uninstall.sh           # Tek komut kurulum ve temiz kaldırma betikleri
+├── app.py                              # Thin GTK4 + Libadwaita + WebKit 6.0 desktop window
+├── daemon.py                           # Persistent background daemon (127.0.0.1:18472 + Tray + Mode sync)
+├── install.sh / uninstall.sh           # All-in-one installer & clean uninstaller
+├── probe_lightbar.py                   # Diagnostic tool for testing 048d:6005 lightbar protocols
 ├── backend/
-│   ├── rgb_hid.py                      # Doğrudan /dev/hidraw USB HID sürücüsü (048d:ce00 & 048d:6005)
-│   ├── rgb_engine.py                   # Animasyon motoru, profiller ve PipeWire Radix-2 FFT
-│   ├── telemetry.py                    # CPU / NVIDIA GPU / RAM / NVMe telemetri toplayıcı
-│   ├── tuxedo.py                       # TUXEDO tccd D-Bus & Mode LED köprüsü
-│   ├── tray.py                         # Yerel GNOME StatusNotifierItem + D-BusMenu tepsi ikonu
-│   └── server.py                       # Yerel HTTP + JSON API sunucusu
-├── ui/                                 # Karanlık tema web arayüzü (index.html, styles.css, app.js)
-├── assets/                             # Özel Monster Control Center SVG & PNG simgeleri
+│   ├── rgb_hid.py                      # Direct /dev/hidraw USB HID controller (048d:ce00 & 048d:6005)
+│   ├── rgb_engine.py                   # Animation engine, presets, and PipeWire Radix-2 FFT visualizer
+│   ├── telemetry.py                    # CPU / NVIDIA GPU / RAM / NVMe real-time collector
+│   ├── tuxedo.py                       # TUXEDO tccd D-Bus & hardware Mode LED bridge
+│   ├── tray.py                         # Native GNOME StatusNotifierItem + D-BusMenu tray icon
+│   └── server.py                       # Local HTTP + JSON API server
+├── ui/                                 # Dark-theme web UI (index.html, styles.css, app.js)
+├── assets/                             # Custom Monster Control Center SVG & PNG icons
 └── system/
-    ├── bin/monster-mode-led            # 3 kademeli EC 0x0751 donanım Mod LED yardımcısı
-    ├── bin/cycle-tcc-mode.sh           # Fiziksel Mod tuşu hızlı profil döngüsü betiği
-    ├── systemd/                        # Kullanıcı systemd servis birimleri
-    └── udev/99-monster-ite-rgb.rules   # Root gerektirmeyen hidraw uaccess kuralları
+    ├── bin/monster-mode-led            # 3-level Uniwill EC 0x0751 hardware Mode LED helper
+    ├── bin/cycle-tcc-mode.sh           # Fast Bash Mode button handler (<Super><Alt>F6)
+    ├── systemd/                        # User systemd service units
+    └── udev/99-monster-ite-rgb.rules   # Non-root hidraw uaccess rules
 ```
 
-## Kaldırma
+## Uninstall
 
 ```bash
-./uninstall.sh                 # Kullanıcı dosyaları, simgeler ve servisleri kaldırır
-./uninstall.sh --purge-system  # /usr/local/bin/monster-mode-led, sudoers ve udev kurallarını da kaldırır
+./uninstall.sh                 # Removes user files, icons, and user systemd services
+./uninstall.sh --purge-system  # Also removes /usr/local/bin/monster-mode-led, sudoers, and udev rules
 ```

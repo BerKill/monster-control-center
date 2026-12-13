@@ -25,14 +25,14 @@ printf '%s\n' "$NOW_MS" > "$STAMP_FILE"
 RAW=$(busctl --json=short call "$DBUS_SVC" "$DBUS_OBJ" "$DBUS_SVC" GetActiveProfileJSON 2>/dev/null || true)
 
 case "$RAW" in
-  *\"custom_silent_profile\"*)
+  *custom_silent_profile*)
     NEXT_ID="custom_cool_profile"
     LABEL="Cool (Dengeli)"
     DESC="Fan %30–80 • Dengeli performans"
     ICON="power-profile-balanced-symbolic"
     LED_LVL=2
     ;;
-  *\"custom_cool_profile\"*)
+  *custom_cool_profile*)
     NEXT_ID="custom_freezy_profile"
     LABEL="Freezy (Turbo)"
     DESC="Fan %60–100 • Yüksek performans"

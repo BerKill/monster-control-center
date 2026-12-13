@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="tr" data-mode="cool">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Monster Control Center</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-emblem" aria-hidden="true">
+          <svg viewBox="0 0 40 40" width="32" height="32">
+            <polygon points="20,2 37,11 37,29 20,38 3,29 3,11" fill="none" stroke="currentColor" stroke-width="2.2"/>
+            <path d="M11 26 L11 14 L20 22 L29 14 L29 26" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">MONSTER CONTROL CENTER</span>
+          <span class="brand-sub">TULPAR T7 V21.2 • LINUX EDITION</span>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <div class="pill-metric" id="top-power-pill">
+          <span class="dot"></span>
+          <span id="top-battery-text">AC • 100%</span>
+        </div>
+
+        <div class="quick-modes" role="group" aria-label="Hızlı Performans Modu">
+          <button class="qmode-btn" data-profile="custom_silent_profile" title="Sessiz Mod (LED Kapalı)">
+            <span class="led-pip level-1"></span> Silent
+          </button>
+          <button class="qmode-btn" data-profile="custom_cool_profile" title="Normal / Serin Mod (LED Orta)">
+            <span class="led-pip level-2"></span> Cool
+          </button>
+          <button class="qmode-btn" data-profile="custom_freezy_profile" title="Turbo Mod (LED Güçlü)">
+            <span class="led-pip level-3"></span> Freezy
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <aside class="sidebar">
+        <nav class="nav-list">
+          <button class="nav-btn active" data-tab="dashboard">
+            <span class="nav-icon">◈</span>
+            <span>Sistem Monitörü</span>
+          </button>
+          <button class="nav-btn" data-tab="performance">
+            <span class="nav-icon">⚡</span>
+            <span>Performans &amp; Donanım</span>
+          </button>
+          <button class="nav-btn" data-tab="rgb">
+            <span class="nav-icon">✦</span>
+            <span>RGB Stüdyosu</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-status">
+          <div class="status-title">DONANIM BAĞLANTISI</div>
+          <div class="status-row">
+            <span>TUXEDO Daemon</span>
+            <span class="badge" id="badge-tccd">Kontrol...</span>
+          </div>
+          <div class="status-row">
+            <span>Klavye (4-Bölge)</span>
+            <span class="badge" id="badge-kb">Kontrol...</span>
+          </div>
+          <div class="status-row">
+            <span>Ön Işık Şeridi</span>
+            <span class="badge" id="badge-bar">Kontrol...</span>
+          </div>
+          <div class="status-row">
+            <span>Mod Tuşu LED</span>
+            <span class="badge" id="badge-led">Kontrol...</span>
+          </div>
+          <div class="status-row">
+            <span>Arka Plan Servisi</span>
+            <span class="badge ok" id="badge-daemon">Aktif</span>
+          </div>
+          <div class="daemon-note">Pencere kapatılsa da RGB &amp; mod senkronu arka planda sürer.</div>
+        </div>
+      </aside>
+
+      <main class="content">
+        <!-- TAB 1: DASHBOARD -->
+        <section id="tab-dashboard" class="tab-panel active">
+          <div class="gauge-grid">
+            <article class="card gauge-card">
+              <div class="card-head">
+                <div>
+                  <div class="card-kicker">İŞLEMCİ</div>
+                  <div class="card-title" id="cpu-model">Intel Core</div>
+                </div>
+                <span class="temp-chip" id="cpu-temp-chip">-- °C</span>
+              </div>
+              <div class="gauge-wrap">
+                <svg class="radial-svg" viewBox="0 0 120 120">
+                  <circle class="radial-bg" cx="60" cy="60" r="48" />
+                  <circle class="radial-fg" id="gauge-cpu" cx="60" cy="60" r="48" />
+                </svg>
+                <div class="gauge-center">
+                  <div class="gauge-val" id="cpu-util-val">0%</div>
+                  <div class="gauge-sub" id="cpu-ghz-val">0.00 GHz</div>
+                </div>
+              </div>
+              <div class="card-foot">
+                <span>Çekirdek Max: <strong id="cpu-core-max">-- °C</strong></span>
+                <span>Ort. Frekans: <strong id="cpu-avg-ghz">-- GHz</strong></span>
+              </div>
+            </article>
+
+            <article class="card gauge-card">
+              <div class="card-head">
+                <div>
+                  <div class="card-kicker">EKRAN KARTI</div>
+                  <div class="card-title" id="gpu-model">NVIDIA RTX 2070</div>
+                </div>
+                <span class="temp-chip" id="gpu-temp-chip">-- °C</span>
+              </div>
+              <div class="gauge-wrap">
+                <svg class="radial-svg" viewBox="0 0 120 120">
+                  <circle class="radial-bg" cx="60" cy="60" r="48" />
+                  <circle class="radial-fg" id="gauge-gpu" cx="60" cy="60" r="48" />
+                </svg>
+                <div class="gauge-center">
+                  <div class="gauge-val" id="gpu-util-val">0%</div>
+                  <div class="gauge-sub" id="gpu-watt-val">0.0 W</div>
+                </div>
+              </div>
+              <div class="card-foot">
+                <span>VRAM: <strong id="gpu-vram-val">-- / -- MB</strong></span>
+                <span>Saat: <strong id="gpu-clock-val">-- MHz</strong></span>
+              </div>
+            </article>
+
+            <article class="card gauge-card">
+              <div class="card-head">
+                <div>
+                  <div class="card-kicker">BELLEK</div>
+                  <div class="card-title">Sistem RAM</div>
+                </div>
+                <span class="temp-chip neutral" id="ram-total-chip">-- GB</span>
+              </div>
+              <div class="gauge-wrap">
+                <svg class="radial-svg" viewBox="0 0 120 120">
+                  <circle class="radial-bg" cx="60" cy="60" r="48" />
+                  <circle class="radial-fg" id="gauge-ram" cx="60" cy="60" r="48" />
+                </svg>
+                <div class="gauge-center">
+                  <div class="gauge-val" id="ram-util-val">0%</div>
+                  <div class="gauge-sub" id="ram-used-val">0.0 GB</div>
+                </div>
+              </div>
+              <div class="card-foot">
+                <span>Boşta: <strong id="ram-avail-val">-- GB</strong></span>
+                <span>Swap: <strong id="ram-swap-val">-- GB</strong></span>
+              </div>
+            </article>
+
+            <article class="card gauge-card">
+              <div class="card-head">
+                <div>
+                  <div class="card-kicker">DEPOLAMA</div>
+                  <div class="card-title">Sistem Diski (/)</div>
+                </div>
+                <span class="temp-chip" id="ssd-temp-chip">-- °C</span>
+              </div>
+              <div class="gauge-wrap">
+                <svg class="radial-svg" viewBox="0 0 120 120">
+                  <circle class="radial-bg" cx="60" cy="60" r="48" />
+                  <circle class="radial-fg" id="gauge-ssd" cx="60" cy="60" r="48" />
+                </svg>
+                <div class="gauge-center">
+                  <div class="gauge-val" id="ssd-util-val">0%</div>
+                  <div class="gauge-sub" id="ssd-used-val">0 / 0 GB</div>
+                </div>
+              </div>
+              <div class="card-foot">
+                <span>NVMe Sayısı: <strong id="ssd-count-val">--</strong></span>
+                <span>I/O: <strong id="ssd-io-val">0 MB/s</strong></span>
+              </div>
+            </article>
+          </div>
+
+          <div class="dash-mid-grid">
+            <article class="card chart-card">
+              <div class="card-head">
+                <div>
+                  <div class="card-kicker">CANLI GRAFİK (SON 60 SN)</div>
+                  <div class="card-title">CPU &amp; GPU Sıcaklık / Kullanım</div>
+                </div>
+                <div class="chart-legend">
+                  <span class="leg cpu-t"><i></i>CPU °C</span>
+                  <span class="leg gpu-t"><i></i>GPU °C</span>
+                  <span class="leg cpu-u"><i></i>CPU %</span>
+                  <span class="leg gpu-u"><i></i>GPU %</span>
+                </div>
+              </div>
+              <canvas id="telemetry-chart" width="680" height="210"></canvas>
+            </article>
+
+            <article class="card cores-card">
+              <div class="card-head">
+                <div>
+                  <div class="card-kicker">İŞLEMCİ İZLEKLERİ</div>
+                  <div class="card-title">Çekirdek Yük Dağılımı</div>
+                </div>
+                <span class="temp-chip neutral" id="cores-count-chip">-- İzlek</span>
+              </div>
+              <div id="cores-grid" class="cores-grid"></div>
+            </article>
+          </div>
+
+          <div class="dash-bottom-grid" id="nvme-cards-container"></div>
+        </section>
+
+        <!-- TAB 2: PERFORMANCE & HARDWARE -->
+        <section id="tab-performance" class="tab-panel">
+          <article class="card">
+            <div class="card-head">
+              <div>
+                <div class="card-kicker">GÜÇ &amp; SOĞUTMA PROFİLLERİ</div>
+                <div class="card-title">Monster Performans Modları (Fiziksel Mod Tuşu ile Senkron)</div>
+              </div>
+            </div>
+            <div id="perf-modes-grid" class="perf-modes-grid"></div>
+          </article>
+
+          <div class="perf-bottom-grid">
+            <article class="card">
+              <div class="card-head">
+                <div>
+                  <div class="card-kicker">BATARYA SAĞLIĞI</div>
+                  <div class="card-title">Pil &amp; Şarj Koruması</div>
+                </div>
+              </div>
+              <div id="charging-grid" class="charging-grid"></div>
+            </article>
+
+            <article class="card">
+              <div class="card-head">
+                <div>
+                  <div class="card-kicker">SİSTEM ANAHTARLARI</div>
+                  <div class="card-title">Donanım Kontrolleri</div>
+                </div>
+              </div>
+              <div class="switch-list">
+                <label class="switch-row">
+                  <div>
+                    <div class="switch-title">Touchpad &amp; Köşe LED</div>
+                    <div class="switch-desc">Touchpad kapatıldığında sol üst köşedeki LED yanar</div>
+                  </div>
+                  <input type="checkbox" id="toggle-touchpad" class="toggle-input" />
+                </label>
+
+                <label class="switch-row">
+                  <div>
+                    <div class="switch-title">Fn-Lock Kilidi</div>
+                    <div class="switch-desc">F1–F12 tuşlarını doğrudan veya medya tuşu olarak kullan</div>
+                  </div>
+                  <input type="checkbox" id="toggle-fnlock" class="toggle-input" />
+                </label>
+
+                <label class="switch-row">
+                  <div>
+                    <div class="switch-title">Mod Tuşunu RGB ile Senkronla</div>
+                    <div class="switch-desc">Klavye ve ön ışık şeridini Silent / Cool / Freezy modlarıyla otomatik değiştir</div>
+                  </div>
+                  <input type="checkbox" id="toggle-perf-rgb-sync" class="toggle-input" />
+                </label>
+
+                <div class="mode-sync-map" id="mode-sync-map">
+                  <div class="sync-map-row">
+                    <span><i class="led-pip level-1"></i> Silent</span>
+                    <div class="custom-select sync-select" data-perf="custom_silent_profile">
+                      <button type="button" class="custom-select-trigger" aria-expanded="false">
+                        <span class="sync-label">Buz Mavisi</span><span class="chevron">▾</span>
+                      </button>
+                      <div class="custom-select-menu"></div>
+                    </div>
+                  </div>
+                  <div class="sync-map-row">
+                    <span><i class="led-pip level-2"></i> Cool</span>
+                    <div class="custom-select sync-select" data-perf="custom_cool_profile">
+                      <button type="button" class="custom-select-trigger" aria-expanded="false">
+                        <span class="sync-label">Monster Yeşili</span><span class="chevron">▾</span>
+                      </button>
+                      <div class="custom-select-menu"></div>
+                    </div>
+                  </div>
+                  <div class="sync-map-row">
+                    <span><i class="led-pip level-3"></i> Freezy</span>
+                    <div class="custom-select sync-select" data-perf="custom_freezy_profile">
+                      <button type="button" class="custom-select-trigger" aria-expanded="false">
+                        <span class="sync-label">Turbo Ateş</span><span class="chevron">▾</span>
+                      </button>
+                      <div class="custom-select-menu"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- TAB 3: RGB STUDIO -->
+        <section id="tab-rgb" class="tab-panel">
+          <article class="card preview-stage-card">
+            <div class="card-head">
+              <div>
+                <div class="card-kicker">CANLI DONANIM ÖNİZLEMESİ</div>
+                <div class="card-title">4 Bölgeli Klavye &amp; 22 LED Ön Işık Şeridi</div>
+              </div>
+              <div class="stage-toggles">
+                <label class="mini-toggle">
+                  <input type="checkbox" id="rgb-kb-enabled" />
+                  <span>Klavye</span>
+                </label>
+                <label class="mini-toggle">
+                  <input type="checkbox" id="rgb-bar-enabled" />
+                  <span>Ön Şerit</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="laptop-stage">
+              <div class="kb-chassis" id="kb-preview-zones">
+                <div class="kb-zone" data-zone="0"><div class="key-rows"></div><span>Bölge 1</span></div>
+                <div class="kb-zone" data-zone="1"><div class="key-rows"></div><span>Bölge 2</span></div>
+                <div class="kb-zone" data-zone="2"><div class="key-rows"></div><span>Bölge 3</span></div>
+                <div class="kb-zone" data-zone="3"><div class="key-rows"></div><span>Bölge 4</span></div>
+              </div>
+
+              <div class="lightbar-chassis">
+                <div class="lightbar-label">ÖN IŞIK ŞERİDİ (22 LED) • SOL TIK/SÜRÜKLE: BOYA • SAĞ TIK: LED RENGİ SEÇ</div>
+                <div class="lightbar-strip" id="lightbar-preview-leds"></div>
+                <input type="color" id="single-led-picker" style="position:fixed;opacity:0;pointer-events:none;width:1px;height:1px;" />
+              </div>
+
+              <div class="audio-meter" id="audio-meter">
+                <div class="audio-bar"></div>
+                <div class="audio-bar"></div>
+                <div class="audio-bar"></div>
+                <div class="audio-bar"></div>
+                <div class="audio-bar"></div>
+                <div class="audio-bar"></div>
+                <div class="audio-bar"></div>
+                <div class="audio-bar"></div>
+              </div>
+            </div>
+          </article>
+
+          <div class="rgb-controls-grid">
+            <article class="card">
+              <div class="card-head">
+                <div>
+                  <div class="card-kicker">HAZIR AYARLAR</div>
+                  <div class="card-title">Hızlı Profiller</div>
+                </div>
+              </div>
+              <div id="rgb-presets-grid" class="presets-grid"></div>
+              <div class="save-preset-row">
+                <input type="text" id="custom-preset-name" placeholder="Yeni preset adı (ör. Oyun Gecesi)" maxlength="32" />
+                <button id="save-preset-btn" class="primary-btn">Kaydet</button>
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="card-head">
+                <div>
+                  <div class="card-kicker">EFEKT &amp; RENK STÜDYOSU</div>
+                  <div class="card-title">Animasyon ve Müzik Senkronu</div>
+                </div>
+              </div>
+
+              <div class="effects-grid" id="effects-grid">
+                <button class="effect-btn" data-effect="static">Sabit Renk</button>
+                <button class="effect-btn" data-effect="breathing">Breathing (Nefes)</button>
+                <button class="effect-btn" data-effect="wave">Gökkuşağı Dalga</button>
+                <button class="effect-btn" data-effect="spectrum">Renk Döngüsü</button>
+                <button class="effect-btn" data-effect="scanner">Tarama (Scanner)</button>
+                <button class="effect-btn" data-effect="raindrops">Yağmur Damlası</button>
+                <button class="effect-btn" data-effect="audio_vu">Müzik Ekolayzır</button>
+                <button class="effect-btn" data-effect="audio_pulse">Müzik Bass</button>
+                <button class="effect-btn" data-effect="off">Işıkları Kapat</button>
+              </div>
+
+              <div class="sliders-row">
+                <label class="slider-box">
+                  <div class="slider-head"><span>Klavye Parlaklığı</span><strong id="rgb-bright-val">85%</strong></div>
+                  <input type="range" id="rgb-brightness" min="0" max="100" value="85" />
+                </label>
+                <label class="slider-box">
+                  <div class="slider-head"><span>Ön Şerit Parlaklığı</span><strong id="rgb-bar-bright-val">85%</strong></div>
+                  <input type="range" id="rgb-bar-brightness" min="0" max="100" value="85" />
+                </label>
+                <label class="slider-box">
+                  <div class="slider-head"><span>Animasyon Hızı</span><strong id="rgb-speed-val">45%</strong></div>
+                  <input type="range" id="rgb-speed" min="1" max="100" value="45" />
+                </label>
+              </div>
+
+              <div class="color-pickers-section">
+                <div class="picker-group">
+                  <div class="picker-header">
+                    <span>4 Bölge Klavye Renkleri</span>
+                    <button id="apply-all-zones-btn" class="ghost-btn">Bölge 1'i Tümüne Uygula</button>
+                  </div>
+                  <div class="zone-pickers">
+                    <label><span>B1</span><input type="color" class="kb-color-input" data-zone="0" /></label>
+                    <label><span>B2</span><input type="color" class="kb-color-input" data-zone="1" /></label>
+                    <label><span>B3</span><input type="color" class="kb-color-input" data-zone="2" /></label>
+                    <label><span>B4</span><input type="color" class="kb-color-input" data-zone="3" /></label>
+                  </div>
+                </div>
+
+                <div class="picker-group lightbar-studio">
+                  <div class="picker-header">
+                    <span>Ön Işık Şeridi Kontrolü</span>
+                    <div class="bar-mode-tabs">
+                      <button type="button" class="bar-mode-btn active" data-barmode="zones">7 Bölge</button>
+                      <button type="button" class="bar-mode-btn" data-barmode="per_led">Tek Tek LED (22)</button>
+                    </div>
+                  </div>
+
+                  <div id="bar-zones-panel">
+                    <div class="bar-zone-pickers">
+                      <label data-bzone="0"><span>Ş1</span><input type="color" class="bar-zone-input" data-bzone="0" /></label>
+                      <label data-bzone="1"><span>Ş2</span><input type="color" class="bar-zone-input" data-bzone="1" /></label>
+                      <label data-bzone="2"><span>Ş3</span><input type="color" class="bar-zone-input" data-bzone="2" /></label>
+                      <label data-bzone="3"><span>Ş4</span><input type="color" class="bar-zone-input" data-bzone="3" /></label>
+                      <label data-bzone="4"><span>Ş5</span><input type="color" class="bar-zone-input" data-bzone="4" /></label>
+                      <label data-bzone="5"><span>Ş6</span><input type="color" class="bar-zone-input" data-bzone="5" /></label>
+                      <label data-bzone="6"><span>Ş7</span><input type="color" class="bar-zone-input" data-bzone="6" /></label>
+                    </div>
+                    <div class="bar-helper-btns">
+                      <button type="button" id="bar-gradient-btn" class="ghost-btn">Gradyan Doldur (Ş1→Ş7)</button>
+                      <button type="button" id="bar-solid-btn" class="ghost-btn">Tek Renk Yap (Ş1)</button>
+                      <button type="button" id="bar-copy-kb-btn" class="ghost-btn">Klavyeden Kopyala</button>
+                    </div>
+                  </div>
+
+                  <div id="bar-perled-panel" style="display:none">
+                    <div class="perled-toolbar">
+                      <label class="brush-label">
+                        <span>Fırça Rengi</span>
+                        <input type="color" id="bar-brush-color" value="#00e676" />
+                      </label>
+                      <button type="button" id="bar-paint-all-btn" class="ghost-btn">Tümünü Boya</button>
+                      <button type="button" id="bar-reset-from-zones-btn" class="ghost-btn">7 Bölgeden Sıfırla</button>
+                    </div>
+                    <div class="perled-hint">Üstteki 22 LED çubuğuna tıklayıp sürükleyerek her LED'i tek tek boyayabilirsin.</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="audio-source-row">
+                <span>Müzik Yakalama Kaynağı (PipeWire):</span>
+                <div class="custom-select" id="audio-source-dropdown">
+                  <button type="button" class="custom-select-trigger" id="audio-source-trigger" aria-expanded="false">
+                    <span id="audio-source-label">Otomatik (Aktif Çıkış Sesi)</span>
+                    <span class="chevron">▾</span>
+                  </button>
+                  <div class="custom-select-menu" id="audio-source-menu" role="listbox"></div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

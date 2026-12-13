@@ -1,0 +1,49 @@
+#!/usr/bin/env python3
+"""Control the 3-level mode LED on Monster/Uniwill laptops via /dev/tuxedo_io."""
+
+import fcntl
+import os
+import struct
+import sys
+
+DEVICE_PATH = "/dev/tuxedo_io"
+R_UW_MODE = 0x8008EF14
+W_UW_PERF_PROF = 0x4008F018
+VALID_LEVELS = {"1", "2", "3"}
+
+
+def read_mode(fd: int) -> int:
+    """Read current Uniwill EC 0x0751 register value via R_UW_MODE."""
+    buf = bytearray(8)
+    fcntl.ioctl(fd, R_UW_MODE, buf, True)
+    return struct.unpack("<I", buf[:4])[0] & 0xFF
+
+
+def write_level(fd: int, level: int) -> int:
+    """Write Uniwill performance profile level (1..3) via W_UW_PERF_PROF."""
+    buf = bytearray(struct.pack("<II", level, 0))
+    fcntl.ioctl(fd, W_UW_PERF_PROF, buf, False)
+    return read_mode(fd)
+
+
+def main() -> int:
+    if len(sys.argv) != 2 or sys.argv[1] not in (VALID_LEVELS | {"status"}):
+        print("Usage: monster-mode-led {1|2|3|status}", file=sys.stderr)
+        return 2
+
+    arg = sys.argv[1]
+    fd = os.open(DEVICE_PATH, os.O_RDWR)
+    try:
+        if arg == "status":
+            val = read_mode(fd)
+            print(f"0x{val:02x}")
+        else:
+            val = write_level(fd, int(arg))
+            print(f"level={arg} ec_0x0751=0x{val:02x}")
+    finally:
+        os.close(fd)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

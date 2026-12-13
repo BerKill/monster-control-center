@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#18222d"/>
+      <stop offset="55%" stop-color="#0d1319"/>
+      <stop offset="100%" stop-color="#070a0e"/>
+    </linearGradient>
+    <linearGradient id="neonGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#4dffb0"/>
+      <stop offset="50%" stop-color="#00e676"/>
+      <stop offset="100%" stop-color="#00b894"/>
+    </linearGradient>
+    <linearGradient id="rgbBar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ff2a6d"/>
+      <stop offset="25%" stop-color="#ff9100"/>
+      <stop offset="50%" stop-color="#00ff88"/>
+      <stop offset="75%" stop-color="#00e5ff"/>
+      <stop offset="100%" stop-color="#7c4dff"/>
+    </linearGradient>
+  </defs>
+  <rect x="10" y="10" width="236" height="236" rx="52" fill="url(#bgGrad)" stroke="#2c3a4a" stroke-width="5"/>
+  <polygon points="128,32 204,76 204,164 128,208 52,164 52,76" fill="#0a1116" stroke="url(#neonGrad)" stroke-width="8.5" stroke-linejoin="round"/>
+  <path d="M84 156 L84 86 L128 128 L172 86 L172 156" fill="none" stroke="#00ff88" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="128" cy="172" r="7" fill="#4dffb0"/>
+  <rect x="52" y="218" width="152" height="9" rx="4.5" fill="url(#rgbBar)"/>
+</svg>

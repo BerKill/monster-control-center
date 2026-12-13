@@ -1,0 +1,4 @@
+# Monster / TongFang ITE 8291 RGB Keyboard (048d:ce00) & Front Lightbar (048d:6005)
+# Grants non-root desktop user access to /dev/hidraw* without needing OpenRGB installed.
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="048d", ATTRS{idProduct}=="ce00", MODE="0660", TAG+="uaccess"
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="048d", ATTRS{idProduct}=="6005", MODE="0660", TAG+="uaccess"

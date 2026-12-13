@@ -1204,3 +1204,35 @@ input[type="color"] {
   transform: scaleY(1.35);
   outline: 1.5px solid #fff;
 }
+
+/* Language switcher in topbar */
+.lang-select {
+  position: relative;
+  min-width: 78px;
+}
+
+.lang-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.lang-trigger:hover {
+  border-color: rgba(var(--accent-rgb), 0.5);
+}
+
+.lang-menu {
+  right: 0;
+  left: auto;
+  min-width: 148px;
+  top: calc(100% + 6px);
+  bottom: auto;
+}

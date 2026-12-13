@@ -1,4 +1,6 @@
 const GAUGE_CIRC = 2 * Math.PI * 48; // 301.59
+const i18n = window.MCC_I18N;
+const t = (k) => i18n.t(k);
 let activeTab = "dashboard";
 let rgbState = null;
 let inFlightRgbWrites = 0;
@@ -154,9 +156,9 @@ function renderNvmes(storage) {
           <span class="temp-chip" id="nvme-temp-${d.device}">${Math.round(d.temp_c)} °C</span>
         </div>
         <div class="nvme-stats">
-          <div class="stat-box"><span>Kapasite</span><strong>${d.size_gb} GB</strong></div>
-          <div class="stat-box"><span>Okuma</span><strong id="nvme-r-${d.device}">${d.read_mbs} MB/s</strong></div>
-          <div class="stat-box"><span>Yazma</span><strong id="nvme-w-${d.device}">${d.write_mbs} MB/s</strong></div>
+          <div class="stat-box"><span>${t("nvme_cap")}</span><strong>${d.size_gb} GB</strong></div>
+          <div class="stat-box"><span>${t("nvme_read")}</span><strong id="nvme-r-${d.device}">${d.read_mbs} MB/s</strong></div>
+          <div class="stat-box"><span>${t("nvme_write")}</span><strong id="nvme-w-${d.device}">${d.write_mbs} MB/s</strong></div>
         </div>
       </article>`
       )
@@ -209,9 +211,9 @@ async function refreshTelemetry() {
     setTempChip("ssd-temp-chip", maxNvmeTemp);
     setGauge("gauge-ssd", storage.root_pct);
 
-    const acLabel = power.ac_online ? "AC Güç" : "Pil";
-    document.getElementById("top-battery-text").textContent = `${acLabel} • %${power.battery_pct}`;
-    document.getElementById("cores-count-chip").textContent = `${cpu.core_count} İzlek`;
+    const acLabel = power.ac_online ? t("ac_power") : t("battery_power");
+    document.getElementById("top-battery-text").textContent = `${acLabel} • ${power.battery_pct}%`;
+    document.getElementById("cores-count-chip").textContent = `${cpu.core_count} ${t("threads_unit")}`;
 
     renderCores(cpu.cores_pct);
     renderNvmes(storage);
@@ -222,11 +224,13 @@ async function refreshTelemetry() {
 }
 
 /* ---------------- HARDWARE / PERFORMANCE ---------------- */
-const CHARGE_LABELS = {
-  high_capacity: ["Tam Kapasite (%100)", "Mobil kullanım için maksimum şarj"],
-  balanced: ["Dengeli (%90)", "Günlük kullanım için pil ömrü koruması"],
-  stationary: ["Sabit / Prize Takılı (%80)", "Masada sürekli adaptör kullanımı için ideal"],
-};
+function getChargeLabels() {
+  return {
+    high_capacity: [t("charge_high_title"), t("charge_high_sub")],
+    balanced: [t("charge_bal_title"), t("charge_bal_sub")],
+    stationary: [t("charge_stat_title"), t("charge_stat_sub")],
+  };
+}
 
 function setBadge(id, ok, textOk, textFail) {
   const el = document.getElementById(id);
@@ -241,11 +245,11 @@ async function refreshHardware() {
     const hw = await apiGet("/api/hardware");
     setThemeFromProfile(hw.active_profile_id);
 
-    setBadge("badge-tccd", hw.tccd_online, "Aktif", "Kapalı");
-    setBadge("badge-kb", hw.rgb_devices?.keyboard?.accessible, "Bağlı", "Yok");
-    setBadge("badge-bar", hw.rgb_devices?.lightbar?.accessible, "Bağlı", "Yok");
-    setBadge("badge-led", hw.led_helper_installed, "Hazır", "Kurulmadı");
-    setBadge("badge-daemon", true, "Aktif", "Kapalı");
+    setBadge("badge-tccd", hw.tccd_online, t("status_active"), t("status_off"));
+    setBadge("badge-kb", hw.rgb_devices?.keyboard?.accessible, t("status_connected"), t("status_none"));
+    setBadge("badge-bar", hw.rgb_devices?.lightbar?.accessible, t("status_connected"), t("status_none"));
+    setBadge("badge-led", hw.led_helper_installed, t("status_ready"), t("status_not_installed"));
+    setBadge("badge-daemon", true, t("status_active"), t("status_off"));
 
     document.querySelectorAll(".qmode-btn").forEach((btn) => {
       btn.classList.toggle("active", btn.dataset.profile === hw.active_profile_id);
@@ -260,9 +264,9 @@ async function refreshHardware() {
           <span class="perf-name">${p.name}</span>
           <span class="led-pip level-${p.led_level}"></span>
         </div>
-        <div class="perf-desc">${p.description || "Özel güç ve fan profili"}</div>
+        <div class="perf-desc">${p.description || t("perf_custom_desc")}</div>
         <div class="perf-meta">
-          <span>Fan: %${p.fan_min}–${p.fan_max}</span>
+          <span>Fan: ${p.fan_min}–${p.fan_max}%</span>
           <span>Max: ${(p.max_mhz / 1000).toFixed(1)} GHz</span>
         </div>
       </button>`
@@ -277,10 +281,11 @@ async function refreshHardware() {
       });
     });
 
+    const chargeLabels = getChargeLabels();
     const chargeGrid = document.getElementById("charging-grid");
     chargeGrid.innerHTML = (hw.charging_profiles || [])
       .map((cp) => {
-        const [title, sub] = CHARGE_LABELS[cp] || [cp, ""];
+        const [title, sub] = chargeLabels[cp] || [cp, ""];
         return `
         <button class="charge-btn ${cp === hw.current_charging_profile ? "active" : ""}" data-cp="${cp}">
           <div>
@@ -568,13 +573,13 @@ function syncModeSyncDropdowns(state) {
     const trigger = dd.querySelector(".custom-select-trigger");
 
     const activePreset = presets.find((p) => p.id === selectedPresetId);
-    if (labelEl) labelEl.textContent = activePreset ? activePreset.name : "Seç...";
+    if (labelEl) labelEl.textContent = activePreset ? i18n.presetName(activePreset) : t("select_placeholder");
 
     if (menu) {
       menu.innerHTML = presets
         .map(
           (p) =>
-            `<button type="button" class="custom-option ${p.id === selectedPresetId ? "active" : ""}" data-preset="${p.id}">${p.name}</button>`
+            `<button type="button" class="custom-option ${p.id === selectedPresetId ? "active" : ""}" data-preset="${p.id}">${i18n.presetName(p)}</button>`
         )
         .join("");
 
@@ -641,9 +646,9 @@ function syncRgbFormControls(state) {
     <div class="preset-btn ${p.id === cfg.active_preset_id ? "active" : ""}" data-preset="${p.id}">
       <div style="display:flex;align-items:center;gap:8px;overflow:hidden">
         <span class="preset-swatch" style="background:${p.bar_color1 || "#00e676"}"></span>
-        <span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${p.name}</span>
+        <span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${i18n.presetName(p)}</span>
       </div>
-      ${p.builtin ? "" : `<button class="preset-del" data-del="${p.id}" title="Sil">✕</button>`}
+      ${p.builtin ? "" : `<button class="preset-del" data-del="${p.id}" title="${t("btn_delete")}">✕</button>`}
     </div>`
     )
     .join("");
@@ -690,8 +695,13 @@ function syncAudioDropdown(selectedName) {
   const labelEl = document.getElementById("audio-source-label");
   if (!menu || !labelEl) return;
   const found = audioSourcesList.find((s) => s.name === selectedName);
-  if (found) labelEl.textContent = found.label;
+  if (found) {
+    labelEl.textContent = found.name === "@DEFAULT_MONITOR@" ? t("audio_default") : found.label;
+  }
   menu.querySelectorAll(".custom-option").forEach((opt) => {
+    if (opt.dataset.value === "@DEFAULT_MONITOR@") {
+      opt.textContent = t("audio_default");
+    }
     opt.classList.toggle("active", opt.dataset.value === selectedName);
   });
 }
@@ -951,8 +961,29 @@ async function pollActiveProfileFast() {
   }
 }
 
+/* ---------------- LANGUAGE SWITCHER ---------------- */
+document.querySelectorAll("#lang-menu .custom-option").forEach((opt) => {
+  opt.addEventListener("click", async () => {
+    const code = opt.dataset.lang;
+    const dd = document.getElementById("lang-dropdown");
+    const trigger = document.getElementById("lang-trigger");
+    if (dd) dd.classList.remove("open");
+    if (trigger) trigger.setAttribute("aria-expanded", "false");
+    i18n.setLang(code);
+    const nvmeBox = document.getElementById("nvme-cards-container");
+    if (nvmeBox) nvmeBox.innerHTML = "";
+    document.querySelectorAll("#lightbar-preview-leds .bar-led").forEach((el, i) => {
+      el.title = `LED ${i + 1} — ${t("led_tooltip")}`;
+    });
+    if (rgbState) syncRgbFormControls(rgbState);
+    await refreshHardware();
+    await refreshTelemetry();
+  });
+});
+
 /* ---------------- BOOT ---------------- */
 (async function boot() {
+  i18n.applyStaticDom();
   initLightbarDom();
   await loadAudioSources();
   await refreshHardware();

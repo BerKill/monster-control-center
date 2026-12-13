@@ -46,6 +46,7 @@ Live 4-zone keyboard and 22-LED front lightbar preview, independent keyboard & l
 | **Direct RGB Studio (No OpenRGB Needed)** | Native `/dev/hidraw` driver for ITE 8291 4-zone keyboards (`048d:ce00`) and front lightbars (`048d:6005`) with independent brightness & speed |
 | **Music Visualizer (PipeWire FFT)** | Zero-dependency Radix-2 FFT with pink-noise compensation for symmetric **Audio Equalizer** and **Audio Bass** animations |
 | **Persistent Daemon & System Tray** | Closing the window keeps `monster-control-daemon.service` running in the background with a native GNOME StatusNotifier tray icon (and hides the duplicate TUXEDO tray icon while keeping `tccd` active) |
+| **Multi-Language UI (6 Languages)** | Built-in instant language switcher in the top bar: **English, Türkçe, Deutsch, Français, Español, and 简体中文** (auto-detects system language & persists choice) |
 
 ---
 

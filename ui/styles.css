@@ -19,8 +19,8 @@ html[data-mode="silent"] {
 }
 
 html[data-mode="cool"] {
-  --accent: #2962ff;
-  --accent-rgb: 41, 98, 255;
+  --accent: #00e676;
+  --accent-rgb: 0, 230, 118;
 }
 
 html[data-mode="freezy"] {

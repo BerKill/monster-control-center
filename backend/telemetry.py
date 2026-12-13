@@ -356,14 +356,41 @@ class TelemetryCollector:
         battery_pct = None
         battery_status = "Unknown"
         ac_online = None
+        health_pct = None
+        full_wh = None
+        design_wh = None
+        voltage_v = None
+        cycle_count = None
 
         ps_dir = "/sys/class/power_supply"
         if os.path.isdir(ps_dir):
             for entry in sorted(os.listdir(ps_dir)):
                 ep = os.path.join(ps_dir, entry)
-                if entry.startswith("BAT"):
+                if entry.startswith("BAT") and battery_pct is None:
                     battery_pct = _read_int(os.path.join(ep, "capacity"))
                     battery_status = _read_text(os.path.join(ep, "status"), "Unknown")
+                    cc = _read_int(os.path.join(ep, "cycle_count"))
+                    if cc is not None and cc > 0:
+                        cycle_count = cc
+                    v_now = _read_int(os.path.join(ep, "voltage_now"))
+                    v_des = _read_int(os.path.join(ep, "voltage_min_design")) or v_now
+                    if v_now is not None and v_now > 0:
+                        voltage_v = round(v_now / 1_000_000.0, 2)
+
+                    e_full = _read_int(os.path.join(ep, "energy_full"))
+                    e_des = _read_int(os.path.join(ep, "energy_full_design"))
+                    if e_full and e_des and e_des > 0:
+                        health_pct = round(min(100.0, max(0.0, (e_full / e_des) * 100.0)), 1)
+                        full_wh = round(e_full / 1_000_000.0, 1)
+                        design_wh = round(e_des / 1_000_000.0, 1)
+                    else:
+                        c_full = _read_int(os.path.join(ep, "charge_full"))
+                        c_des = _read_int(os.path.join(ep, "charge_full_design"))
+                        if c_full and c_des and c_des > 0:
+                            health_pct = round(min(100.0, max(0.0, (c_full / c_des) * 100.0)), 1)
+                            if v_des and v_des > 0:
+                                full_wh = round((c_full * v_des) / 1e12, 1)
+                                design_wh = round((c_des * v_des) / 1e12, 1)
                 elif entry.startswith("AC") or entry.startswith("ADP"):
                     online = _read_int(os.path.join(ep, "online"))
                     if online is not None:
@@ -401,6 +428,11 @@ class TelemetryCollector:
             "battery_pct": battery_pct if battery_pct is not None else 100,
             "battery_status": battery_status,
             "ac_online": ac_online if ac_online is not None else True,
+            "health_pct": health_pct,
+            "full_wh": full_wh,
+            "design_wh": design_wh,
+            "voltage_v": voltage_v,
+            "cycle_count": cycle_count,
             "fans": tcc_fans,
         }
 

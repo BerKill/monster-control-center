@@ -237,6 +237,42 @@ async function refreshTelemetry() {
     document.getElementById("top-battery-text").textContent = `${acLabel} • ${power.battery_pct}%`;
     document.getElementById("cores-count-chip").textContent = `${cpu.core_count} ${t("threads_unit")}`;
 
+    const hChip = document.getElementById("battery-health-chip");
+    const hVal = document.getElementById("battery-health-val");
+    const hBar = document.getElementById("battery-health-bar-fill");
+    const hCap = document.getElementById("battery-health-cap");
+    const hVolt = document.getElementById("battery-health-volt");
+    if (hChip && hVal && hBar) {
+      if (power.health_pct !== null && power.health_pct !== undefined) {
+        const hp = Math.max(0, Math.min(100, power.health_pct));
+        const grade = hp >= 80 ? t("batt_good") : hp >= 55 ? t("batt_fair") : t("batt_low");
+        hChip.textContent = `${hp.toFixed(1)}% • ${grade}`;
+        hChip.classList.remove("neutral", "warm", "hot");
+        if (hp < 55) hChip.classList.add("hot");
+        else if (hp < 80) hChip.classList.add("warm");
+        hVal.textContent = `${hp.toFixed(1)}%`;
+        hBar.style.width = `${hp}%`;
+        hBar.classList.toggle("warn", hp >= 55 && hp < 80);
+        hBar.classList.toggle("hot", hp < 55);
+      } else {
+        hChip.textContent = "--";
+        hVal.textContent = "--";
+        hBar.style.width = "0%";
+      }
+      if (hCap) {
+        hCap.textContent =
+          power.full_wh != null && power.design_wh != null
+            ? `${power.full_wh} / ${power.design_wh} Wh`
+            : "--";
+      }
+      if (hVolt) {
+        const parts = [];
+        if (power.voltage_v != null) parts.push(`${power.voltage_v} V`);
+        if (power.cycle_count != null) parts.push(`${power.cycle_count} ${t("batt_cycles")}`);
+        hVolt.textContent = parts.join(" • ") || "--";
+      }
+    }
+
     renderCores(cpu.cores_pct);
     renderNvmes(storage);
     drawTelemetryChart(history);

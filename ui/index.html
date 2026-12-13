@@ -252,7 +252,23 @@
                   <div class="card-kicker" data-i18n="kicker_battery">BATARYA SAĞLIĞI</div>
                   <div class="card-title" data-i18n="title_battery">Pil &amp; Şarj Koruması</div>
                 </div>
+                <span class="temp-chip neutral" id="battery-health-chip">--%</span>
               </div>
+
+              <div class="battery-health-box" id="battery-health-box">
+                <div class="battery-health-top">
+                  <span data-i18n="batt_health_label">Pil Sağlığı</span>
+                  <strong id="battery-health-val">--%</strong>
+                </div>
+                <div class="nvme-usage-bar battery-health-bar">
+                  <span id="battery-health-bar-fill"></span>
+                </div>
+                <div class="battery-health-meta">
+                  <span id="battery-health-cap">-- / -- Wh</span>
+                  <span id="battery-health-volt">-- V</span>
+                </div>
+              </div>
+
               <div id="charging-grid" class="charging-grid"></div>
             </article>
 

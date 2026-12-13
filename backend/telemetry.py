@@ -1,4 +1,4 @@
-"""Real-time system telemetry collector for Monster Tulpar T7 V21.2."""
+"""Real-time system telemetry collector for Monster / TongFang Linux laptops."""
 
 from collections import deque
 import json
